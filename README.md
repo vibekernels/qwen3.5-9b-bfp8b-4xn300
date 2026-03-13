@@ -1,22 +1,22 @@
-# qwen3.5-9b-bfp8b-1xn300
+# qwen3.5-9b-bfp8b-4xn300
 
-Custom inference engine for [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) on a single Tenstorrent N300 card (two Wormhole chips). All device operations use hand-written Tensix kernels via the tt-metalium C++ API — no ttnn dependency. Supports prefix caching for fast multi-turn conversations.
+Custom inference engine for [Qwen3.5-9B](https://huggingface.co/Qwen/Qwen3.5-9B) on 4x Tenstorrent N300 cards (eight Wormhole chips). All device operations use hand-written Tensix kernels via the tt-metalium C++ API — no ttnn dependency. Supports prefix caching for fast multi-turn conversations.
 
-[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?name=qwen3-5-9b-n300&type=docker&image=ghcr.io%2Fvibekernels%2Fqwen3.5-9b-bfp8b-1xn300:latest&instance_type=gpu-tenstorrent-n300s&regions=na&instances_min=1&hc_grace_period%5B8888%5D=900&ports=8888;http;/&ports=22;tcp;;true;tcp&env%5BPUBLIC_KEY%5D=REPLACE_ME)
+[![Deploy to Koyeb](https://www.koyeb.com/static/images/deploy/button.svg)](https://app.koyeb.com/deploy?name=qwen3-5-9b-n300&type=docker&image=ghcr.io%2Fvibekernels%2Fqwen3.5-9b-bfp8b-4xn300:latest&instance_type=gpu-tenstorrent-n300s&regions=na&instances_min=1&hc_grace_period%5B8888%5D=900&ports=8888;http;/&ports=22;tcp;;true;tcp&env%5BPUBLIC_KEY%5D=REPLACE_ME)
 
 ## Performance
 
-Measured on a Tenstorrent N300 (2x Wormhole) in a 4-CPU container. The first few tokens are slower while Metal Traces are captured; subsequent tokens run at steady state.
+Measured on 4x Tenstorrent N300 (8x Wormhole) in a 4-CPU container. The first few tokens are slower while Metal Traces are captured; subsequent tokens run at steady state.
 
 | Metric | Value |
 |--------|-------|
 | Decode throughput | ~8.2 tok/s (~122 ms/tok) |
 | Prefill throughput | ~87 tok/s |
-| Model size on device | ~9.5 GB (BFP8_B across 2 chips) |
+| Model size on device | ~9.5 GB (BFP8_B across 8 chips) |
 
 ## Requirements
 
-- Tenstorrent N300 card
+- 4x Tenstorrent N300 cards
 - clang-20
 - tt-metalium SDK v0.66 (installed via debs)
 
@@ -78,7 +78,7 @@ docker build -t qwen-n300 .
 docker run --rm --device /dev/tenstorrent -p 8888:8888 qwen-n300
 ```
 
-The container image is published to `ghcr.io/vibekernels/qwen3.5-9b-bfp8b-1xn300:latest` on every push to `main`. It can be deployed to [Koyeb](https://www.koyeb.com/) with a Tenstorrent N300 GPU instance — use the deploy button at the top of this page.
+The container image is published to `ghcr.io/vibekernels/qwen3.5-9b-bfp8b-4xn300:latest` on every push to `main`. It can be deployed to [Koyeb](https://www.koyeb.com/) with a 4x Tenstorrent N300 GPU instance — use the deploy button at the top of this page.
 
 ## Environment variables
 
